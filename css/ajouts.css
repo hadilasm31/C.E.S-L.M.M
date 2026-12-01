@@ -1,0 +1,78 @@
+/* Logo en arrière-plan, pastilles, hors-ligne, signatures */
+/* ===== v6 : logo en arrière-plan, pastilles, hors-ligne, signatures ===== */
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:var(--logo) center 48%/min(80vmin,580px) no-repeat;opacity:.075}
+:root[data-theme="dark"] body::before{filter:brightness(0) invert(1);opacity:.07}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) body::before{filter:brightness(0) invert(1);opacity:.07}}
+body:has(.login)::before{display:none}
+#shell{position:relative;z-index:1}
+/* le logo passe en filigrane dans le bandeau vert, à la place de la pastille ronde */
+.hero{padding-right:18px!important}
+.hero::after{content:""!important;position:absolute!important;inset:0!important;right:0!important;top:0!important;width:auto!important;height:auto!important;border-radius:0!important;background:var(--logo) right -14px center/auto 135% no-repeat!important;filter:brightness(0) invert(1)!important;opacity:.17!important;box-shadow:none!important;pointer-events:none}
+/* pastilles rouges */
+.bdg{position:absolute;min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:#e11d2e;color:#fff;font:800 11px/18px var(--f-body);text-align:center;box-shadow:0 0 0 2px var(--bg);pointer-events:none;font-style:normal;z-index:2}
+.nav button,.tile,.side nav button,.bell{position:relative}
+.nav button .bdg{top:3px;left:calc(50% + 4px)}
+.tile .bdg{top:10px;right:10px;box-shadow:0 0 0 2px var(--surface)}
+.side nav button .bdg{top:50%;right:10px;transform:translateY(-50%)}
+.bell .bdg{top:-5px;right:-5px}
+/* bandeau hors-ligne */
+#netbar{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:70;padding:7px 14px;border-radius:99px;font-size:13px;font-weight:700;box-shadow:0 6px 18px -8px rgba(0,0,0,.45);max-width:92%;text-align:center}
+#netbar.off{background:var(--gold-bg);color:var(--gold);border:1px solid var(--gold)}
+#netbar.on{background:var(--ok-bg);color:var(--ok);border:1px solid var(--ok)}
+/* photos d'objets */
+.lph{display:block;width:100%;max-height:220px;object-fit:cover;border-radius:12px;margin-top:8px;border:1px solid var(--line)}
+/* signature et cachet */
+.sgn{position:relative;height:74px;margin-top:4px}
+.sgn img{position:absolute;display:block}
+.sgn .stp{right:4px;top:0;height:70px;opacity:.88;mix-blend-mode:multiply}
+.sgn .sgi{right:34px;top:10px;height:50px}
+.sgprev{height:78px;border:1px dashed var(--line);border-radius:12px;display:grid;place-items:center;margin:6px 0;background:#fff;overflow:hidden}
+.sgprev img{max-width:100%;max-height:100%}
+
+/* ===== v7 : bandeau de classe, programme de l'enseignant, fenêtres, lecteur de documents ===== */
+.lock{flex-wrap:wrap;row-gap:6px}
+.lock .lt{flex:1 1 150px;min-width:0}
+.lockbtn{flex:none;margin-left:auto;border:1px solid var(--ok);background:transparent;color:var(--ok);border-radius:99px;padding:4px 12px;font:700 12px/1.2 var(--f-body);min-height:30px;white-space:nowrap}
+.lockbtn:active{background:var(--ok);color:var(--ok-bg)}
+.slotbtn{margin:0;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);color:inherit;font:inherit;align-items:center;border-radius:0}
+.slotbtn:last-child{border-bottom:0}
+.slotbtn.past{opacity:.5}
+.slotbtn.live{border-radius:12px}
+.slotbtn .pill{flex:none;align-self:center}
+/* fenêtres */
+#sheet{position:relative;animation:sheetin .2s ease-out;transition:transform .18s ease-out;overscroll-behavior:contain}
+#sheet.drag{transition:none}
+@keyframes sheetin{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.sheetx{position:sticky;top:0;float:right;z-index:3;width:36px;height:36px;margin:-4px -4px 0 8px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--fg);font-size:24px;line-height:1;display:grid;place-items:center;padding:0}
+#sheet h3{padding-right:8px}
+/* lecteur de documents plein écran */
+.reader{position:fixed;inset:0;z-index:80;background:var(--bg);display:flex;flex-direction:column}
+.reader[hidden]{display:none}
+.rbar{display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top,0px)) 10px 8px;border-bottom:1px solid var(--line);background:var(--surface)}
+.rbar .rt{flex:1;min-width:0;font-weight:700;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rbar a.iconbtn{color:var(--fg);text-decoration:none}
+.rbody{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:10px;background:var(--soft,var(--bg))}
+.rpage{display:block;margin:0 auto 10px;background:#fff;box-shadow:0 2px 10px -4px rgba(0,0,0,.4);max-width:none}
+.rpage canvas{display:block}
+.rdoc{background:#fff;color:#111;border-radius:10px;padding:16px;max-width:820px;margin:0 auto;overflow-wrap:anywhere;font-size:15px;line-height:1.5}
+.rdoc img{max-width:100%;height:auto}.rdoc table{border-collapse:collapse;max-width:100%}.rdoc td,.rdoc th{border:1px solid #bbb;padding:4px 6px}
+.rimg{display:block;margin:0 auto;height:auto;border-radius:8px}
+.rmsg{max-width:420px;margin:12vh auto 0;text-align:center}
+.rmsg .btn{display:block;text-decoration:none;margin-top:10px}
+@media (prefers-reduced-motion:reduce){#sheet{animation:none}}
+
+/* ===== v8 : écran « Mes classes » sur grand écran, aperçu filigrané, mot de passe visible ===== */
+.bul.prev::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%27300%27%20height=%27170%27%3E%3Ctext%20x=%27150%27%20y=%2790%27%20text-anchor=%27middle%27%20transform=%27rotate(-24%20150%2085)%27%20font-family=%27Arial,sans-serif%27%20font-weight=%27900%27%20font-size=%2722%27%20fill=%27rgb(180,0,0)%27%20fill-opacity=%27.14%27%3EAPER%C3%87U%20%C2%B7%20NON%20OFFICIEL%3C/text%3E%3C/svg%3E") center/300px 170px repeat}
+.pw{position:relative;display:block}
+.pw>input{padding-right:48px!important}
+.pweye{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:40px;height:40px;border:0;background:none;color:var(--muted);display:grid;place-items:center;padding:0;border-radius:10px}
+.pweye:active{background:var(--soft)}
+.pweye .ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media (min-width:820px){
+  #shell.pick{max-width:1180px}
+  #shell.pick main>.stack{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px;align-items:start}
+  #shell.pick main>.stack>:is(.hero,.now,.lock,.sech){grid-column:1/-1}
+  #shell.pick .cc{margin:0;height:100%}
+  #shell.pick .sech{font-size:20px;margin:8px 2px 0!important}
+}
+@media (min-width:1100px){#shell.pick main>.stack{grid-template-columns:repeat(3,minmax(0,1fr))}}
